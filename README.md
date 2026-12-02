@@ -2,6 +2,8 @@
 
 EcoSim is an educational simulator for asking how user-defined changes would affect documented environmental baselines. It includes an India-wide geographical directory, a partial nationwide observation catalog and a complete worked example for Mysuru, Karnataka. Outputs are hypothetical calculations without scientific validation for climate forecasting.
 
+![EcoSim Landing Page](docs/screenshots/landing-page.png)
+
 ## Choose a study location
 
 Select **Browse locations** at the top of the workspace. Choose India, drill down by state and district, or search for a city or town. For the bundled simulation example, choose **Karnataka → Mysuru → Use Mysuru**. The picker shows data availability. In Simulator, choose a baseline period and run with the available indicators. District or climate-grid alternatives require explicit acknowledgment. See [Nationwide baseline methodology](docs/METHODOLOGY.md#nationwide-baseline-selection). See [shared location selection](docs/GEOGRAPHY.md#shared-study-location).
@@ -53,241 +55,35 @@ EcoSim/
 
 ## Website Preview
 
-### Landing Page
-
-The public landing page introduces EcoSim's purpose, provides direct entry points to the **Scenario Simulator** and **Dashboard**, and includes an interactive indicator preview alongside a live backend connection check.
-
-![EcoSim Landing Page Hero](docs/screenshots/desktop/landing-page.png)
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/landing-page-features.png" alt="EcoSim Landing Page Features Section" width="100%" />
-      <br />
-      <sub><strong>Platform Features:</strong> Overview of interactive modeling, verified baselines, and exportable reports.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/methodology.png" alt="EcoSim About and Methodology Page" width="100%" />
-      <br />
-      <sub><strong>About &amp; Methodology:</strong> Transparent formulas, Decimal arithmetic precision, and worked examples.</sub>
-    </td>
-  </tr>
-</table>
-
 ### Environmental Dashboard
 
-The Environmental Dashboard summarizes national India catalog coverage alongside regional baseline metrics—**average annual temperature (°C)**, **annual rainfall (mm)**, and **forest cover (%)**—for the selected study location (shown here for **Kerala**).
+Displays national India catalog counts alongside regional environmental indicators, observation periods, and dataset provenance for the selected study location.
 
-![EcoSim Environmental Dashboard for Kerala](docs/screenshots/desktop/environmental-dashboard.png)
+![EcoSim Environmental Dashboard](docs/screenshots/environmental-dashboard.png)
 
-### Interactive Scenario Simulator
+### Scenario Simulator
 
-Users can select a simulation-ready baseline (such as **Mysuru, Karnataka**), choose a target year and preset (**Best**, **Moderate**, **Worst**, or **Custom**), adjust temperature, rainfall, and forest-cover sliders with live estimates, and run API-validated calculations.
+Provides interactive controls for temperature, rainfall, and forest-cover assumptions alongside live estimates and API-validated projection results.
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/scenario-simulator.png" alt="EcoSim Scenario Simulator Initial Interface" width="100%" />
-      <br />
-      <sub><strong>Initial Interface:</strong> Baseline period selection, scenario inputs, and live preview cards.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/simulation-results.png" alt="EcoSim Completed Simulation Results" width="100%" />
-      <br />
-      <sub><strong>Validated Results:</strong> Projected 2050 Moderate Case outcomes (26.15 °C, 718.74 mm, 16.017% forest cover) with provenance.</sub>
-    </td>
-  </tr>
-</table>
+<img src="docs/screenshots/scenario-simulator.png" alt="EcoSim Scenario Simulator with Input Controls and Calculated Results" width="100%" />
 
-### Nationwide Environmental Map
+### India Environmental Map
 
-The interactive India Environmental Map visualizes offline LGD state/district boundaries, Census 2011 historical districts, city markers, and observation layers across India.
+Visualizes nationwide environmental layers—including ISFR 2021 forest cover, temperature normals, rainfall, and Census 2011 district boundaries—with an interactive legend and layer selector.
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/desktop/india-temperature-map.png" alt="India Environmental Map Average Temperature Layer" width="100%" />
-      <br />
-      <sub><strong>Average Temperature (°C):</strong> 1991–2020 NASA POWER grid normals.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/desktop/india-rainfall-map.png" alt="India Environmental Map Annual Rainfall Layer" width="100%" />
-      <br />
-      <sub><strong>Annual Rainfall (mm):</strong> Bundled station and grid normals.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/desktop/india-forest-cover-map.png" alt="India Environmental Map Forest Cover Layer" width="100%" />
-      <br />
-      <sub><strong>Forest Cover (%):</strong> ISFR 2021 state and UT assessments.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/desktop/district-environmental-map.png" alt="India District-Level Population Density Map" width="100%" />
-      <br />
-      <sub><strong>District Layer:</strong> Census 2011 historical district boundaries.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/desktop/city-environmental-map.png" alt="Maharashtra District and City Map" width="100%" />
-      <br />
-      <sub><strong>State &amp; City Drilldown:</strong> Maharashtra districts and city markers.</sub>
-    </td>
-    <td align="center" width="33%">
-      <img src="docs/screenshots/desktop/nationwide-location-search.png" alt="Nationwide Location Search Picker" width="100%" />
-      <br />
-      <sub><strong>Location Picker:</strong> Search states, districts, and towns (e.g., Rajasthan).</sub>
-    </td>
-  </tr>
-</table>
+<img src="docs/screenshots/india-environmental-map.png" alt="EcoSim India Environmental Map showing Forest Cover Layer and Legend" width="100%" />
 
 ### Scenario Comparison
 
-Compare the regional baseline against **Best case**, **Moderate case**, **Worst case**, and **Custom** projections side by side using a shared baseline snapshot.
+Compares the regional baseline against Best, Moderate, Worst, and Custom scenarios side by side using a shared baseline snapshot.
 
-![EcoSim Scenario Comparison](docs/screenshots/desktop/scenario-comparison.png)
+![EcoSim Scenario Comparison](docs/screenshots/scenario-comparison.png)
 
-### Environmental Data and Coverage
+### Nationwide Data Coverage
 
-Inspect provenance-rich environmental records per region (shown for **Rajasthan**) alongside nationwide dataset coverage, source footprints, and import version history.
+Summarizes indexed LGD states, union territories, districts, urban bodies, Census towns, and verified environmental observation availability across India.
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/environmental-data.png" alt="EcoSim Environmental Data for Rajasthan" width="100%" />
-      <br />
-      <sub><strong>Environmental Data:</strong> Sourced regional observations, units, and quality tags.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/data-coverage.png" alt="EcoSim Nationwide Data Coverage" width="100%" />
-      <br />
-      <sub><strong>Data Coverage:</strong> Indexed LGD/Census counts and observation freshness.</sub>
-    </td>
-  </tr>
-</table>
-
-### Simulation History and Reports
-
-Saved simulations persist in SQLite for filtering, renaming, duplicating, and exporting as formatted **PDF**, **CSV**, or **JSON** reports.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/simulation-history.png" alt="EcoSim Simulation History" width="100%" />
-      <br />
-      <sub><strong>Simulation History:</strong> Search, filter, and manage saved scenario runs.</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="docs/screenshots/desktop/reports.png" alt="EcoSim Reports Export Page" width="100%" />
-      <br />
-      <sub><strong>Reports:</strong> Export saved scenarios as academic PDF, CSV, or JSON.</sub>
-    </td>
-  </tr>
-</table>
-
-### Light and Dark Mode
-
-The workspace supports both **Light Mode** and **Dark Mode** with persistent theme preferences and high-contrast typography, charts, and map legends.
-
-<table>
-  <tr>
-    <th align="center" width="50%">Light Mode</th>
-    <th align="center" width="50%">Dark Mode</th>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/light-mode/landing-page.png" alt="EcoSim Landing Page in Light Mode" width="100%" />
-      <br />
-      <sub>Landing Page (Light)</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/dark-mode/landing-page.png" alt="EcoSim Landing Page in Dark Mode" width="100%" />
-      <br />
-      <sub>Landing Page (Dark)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/light-mode/environmental-dashboard.png" alt="EcoSim Dashboard in Light Mode" width="100%" />
-      <br />
-      <sub>Environmental Dashboard (Light)</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/dark-mode/environmental-dashboard.png" alt="EcoSim Dashboard in Dark Mode" width="100%" />
-      <br />
-      <sub>Environmental Dashboard (Dark)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/light-mode/scenario-simulator.png" alt="EcoSim Scenario Simulator in Light Mode" width="100%" />
-      <br />
-      <sub>Scenario Simulator (Light)</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/dark-mode/scenario-simulator.png" alt="EcoSim Scenario Simulator in Dark Mode" width="100%" />
-      <br />
-      <sub>Scenario Simulator (Dark)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/light-mode/india-forest-cover-map.png" alt="EcoSim India Map in Light Mode" width="100%" />
-      <br />
-      <sub>India Environmental Map (Light)</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/dark-mode/india-forest-cover-map.png" alt="EcoSim India Map in Dark Mode" width="100%" />
-      <br />
-      <sub>India Environmental Map (Dark)</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/light-mode/scenario-comparison.png" alt="EcoSim Scenario Comparison in Light Mode" width="100%" />
-      <br />
-      <sub>Scenario Comparison (Light)</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/dark-mode/scenario-comparison.png" alt="EcoSim Scenario Comparison in Dark Mode" width="100%" />
-      <br />
-      <sub>Scenario Comparison (Dark)</sub>
-    </td>
-  </tr>
-</table>
-
-### Mobile Responsive Design
-
-EcoSim adapts cleanly to mobile viewports (`390 × 844`), stacking controls, cards, and maps with an accessible slide-over navigation drawer.
-
-<table>
-  <tr>
-    <td align="center" width="20%">
-      <img src="docs/screenshots/mobile/mobile-landing-page.png" alt="EcoSim Mobile Landing Page" width="100%" />
-      <br />
-      <sub>Landing Page</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="docs/screenshots/mobile/mobile-navigation-drawer.png" alt="EcoSim Mobile Navigation Drawer" width="100%" />
-      <br />
-      <sub>Navigation Drawer</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="docs/screenshots/mobile/mobile-dashboard.png" alt="EcoSim Mobile Dashboard" width="100%" />
-      <br />
-      <sub>Dashboard</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="docs/screenshots/mobile/mobile-scenario-simulator.png" alt="EcoSim Mobile Scenario Simulator" width="100%" />
-      <br />
-      <sub>Simulator</sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="docs/screenshots/mobile/mobile-environmental-map.png" alt="EcoSim Mobile Environmental Map" width="100%" />
-      <br />
-      <sub>India Map</sub>
-    </td>
-  </tr>
-</table>
+![EcoSim Nationwide Data Coverage](docs/screenshots/data-coverage.png)
 
 ## Documentation
 

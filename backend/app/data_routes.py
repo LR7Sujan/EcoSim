@@ -1,3 +1,4 @@
+import hmac
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
@@ -5,7 +6,7 @@ from starlette.concurrency import run_in_threadpool
 from .datasets import Baseline, DatasetError, DatasetStore, MAX_BYTES, Region, export_csv
 
 
-def data_router(store: DatasetStore) -> APIRouter:
+def data_router(store: DatasetStore, admin_token: str | None = None) -> APIRouter:
     router = APIRouter(prefix="/api", tags=["Environmental data"])
 
     def get_baseline(region: str) -> Baseline:
@@ -37,6 +38,12 @@ def data_router(store: DatasetStore) -> APIRouter:
         "requestBody": {"required": True, "content": {"text/csv": {"schema": {"type": "string"}}}}
     })
     async def submit(request: Request) -> dict[str, int]:
+        if admin_token:
+            auth_header = request.headers.get("authorization", "")
+            bearer = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else ""
+            provided = request.headers.get("x-admin-token", "").strip() or bearer
+            if not provided or not hmac.compare_digest(provided, admin_token):
+                raise HTTPException(401, "Admin authorization required for dataset imports.")
         media_type = request.headers.get("content-type", "").split(";", 1)[0].strip().lower()
         if media_type != "text/csv":
             raise HTTPException(415, "Send a UTF-8 CSV with Content-Type: text/csv.")

@@ -44,6 +44,16 @@ The API is designed for a trusted local environment. CORS limits cross-origin br
 
 [Vercel Vite and SPA configuration](https://vercel.com/docs/frameworks/frontend/vite)
 
+## Full-stack on Vercel (Frontend + FastAPI)
+
+EcoSim can also deploy both surfaces on Vercel using two linked projects from the same repository:
+
+1. **Backend (`ecosim-backend`, Root Directory `.`)**: Uses [`api/index.py`](api/index.py), root [`requirements.txt`](requirements.txt), [`vercel.json`](vercel.json), and [`.vercelignore`](.vercelignore). When `VERCEL=1`, [`backend/app/config.py`](backend/app/config.py) initializes `geography.sqlite3` and `environment.sqlite3` from bundled JSON/JSONL seeds into `/tmp/ecosim/`. For persistent saved scenarios across cold starts, set `ECOSIM_DATABASE_URL` (or `DATABASE_URL` / `POSTGRES_URL`) to a managed PostgreSQL database and run `python -m backend.scripts.migrate_postgres`. Set `ECOSIM_ADMIN_TOKEN` to protect `POST /api/datasets/import` and configure `ECOSIM_CORS_ORIGINS` / `ECOSIM_CORS_ORIGIN_REGEX` for the frontend origin.
+2. **Frontend (`ecosim`, Root Directory `frontend`)**: Uses [`frontend/vercel.json`](frontend/vercel.json) with `VITE_API_BASE_URL` set to the deployed `ecosim-backend` HTTPS origin.
+
+> [!NOTE]
+> Without `ECOSIM_DATABASE_URL`, saved scenarios and CSV imports on Vercel use `/tmp/ecosim/` and are **ephemeral** across serverless cold starts.
+
 ## Validate after an approved deployment
 
 Check the API health URL and browser connection, then refresh a direct workspace link. Run the [demo](docs/DEMO.md), download a PDF and confirm the saved scenario reopens. Restart or redeploy the backend with the same volume and check that the scenario and a test import remain available. These provider-specific checks require a live deployment.

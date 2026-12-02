@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "type": "service",
+        "service": "ecosim-api"
+      }
+    }
+  ],
+  "services": {
+    "ecosim-api": {
+      "root": ".",
+      "entrypoint": "api/index.py",
+      "buildCommand": "python -m pip install -r backend/requirements.txt"
+    }
+  }
+}

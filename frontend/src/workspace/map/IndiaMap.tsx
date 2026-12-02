@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { LoadingSkeleton } from '@/components/ui/feedback'
-import { apiBaseUrl } from '@/lib/api'
+import { apiBaseUrl, fetchWithRecovery } from '@/lib/api'
 import { geography, india, useStudyLocation, type Place } from '../location/LocationContext'
 import { MapCanvas, type MapProps, type Shapes } from './MapCanvas'
 import { layers, legendLabel, missingColor, type LayerKey, type LayerValue, type MapData } from './layers'
@@ -52,9 +52,7 @@ export default function IndiaMap({ preview = false }: { preview?: boolean }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${apiBaseUrl}/api/environment/map?indicator=${layer}`, {
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
-    })
+    fetchWithRecovery(`${apiBaseUrl}/api/environment/map?indicator=${layer}`, { signal: controller.signal })
       .then(response => {
         if (!response.ok) throw new Error('Indicator data unavailable')
         return response.json() as Promise<MapData>

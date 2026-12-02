@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { apiBaseUrl } from '@/lib/api'
+import { apiBaseUrl, fetchWithRecovery } from '@/lib/api'
 
 export type PlaceLabel = { id: string; name: string; kind: string }
 export type Place = PlaceLabel & { parents: PlaceLabel[] }
@@ -10,9 +10,7 @@ type Availability = { region_id: string; baseline_registered: boolean; simulatio
 export const india: Place = { id: 'india', name: 'India', kind: 'country', parents: [] }
 
 export async function geography<T>(path: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(`${apiBaseUrl}/api/geography/${path}`, {
-    signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
-  })
+  const response = await fetchWithRecovery(`${apiBaseUrl}/api/geography/${path}`, { signal })
   if (!response.ok) throw new Error('Location data could not be loaded.')
   return response.json()
 }

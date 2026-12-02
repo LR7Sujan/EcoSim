@@ -1,0 +1,23 @@
+.scenario-reports { display: grid; gap: 15px; min-width: 0; }
+.report-header { display: flex; align-items: center; gap: 13px; padding: 20px; background: var(--ws-tint); border: 1px solid var(--ws-border); border-radius: 15px; }
+.report-header .ws-icon { flex: none; background: #a6edc8; color: #093827; }
+.report-header h1 { font-size: var(--ws-page-title); font-weight: 740; letter-spacing: -.05em; line-height: 1.05; }
+.report-header p { margin-top: 6px; }
+.report-selection { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.report-selection select { width: 100%; min-width: 0; min-height: 44px; padding: 7px 10px; color: var(--ws-text); background: var(--ws-bg); border: 1px solid var(--ws-border); border-radius: 8px; }
+.report-link { color: var(--ws-accent); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; padding-block: 6px; }
+.report-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; grid-column: 1 / -1; }
+.report-preview { display: flex; gap: 10px 14px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.report-preview h2 { overflow-wrap: anywhere; }
+.report-tag { background: var(--ws-tint); color: var(--ws-accent); padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 660; }
+.report-preview dl { display: grid; width: 100%; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); }
+.report-preview dl > div { padding: 8px; background: var(--ws-tint); border-radius: 8px; }
+.report-preview dt { font-size: 13px; font-weight: 690; }
+.report-preview dd { color: var(--ws-muted); font-size: 12px; margin-top: 4px; }
+.report-formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.report-format { display: grid; gap: 7px; grid-template-rows: auto auto 1fr auto; justify-items: start; }
+.report-format button { margin-top: 7px; }
+.report-spinner { animation: report-spin .8s linear infinite; }
+@keyframes report-spin { to { transform: rotate(360deg); } }
+@media (max-width: 600px) { .report-selection { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .report-spinner { animation: none !important; } }

@@ -1,0 +1,19 @@
+.location-picker { margin-bottom: 18px; }
+.location-heading, .location-name, .location-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.location-heading { justify-content: space-between; gap: 14px; }
+.location-name { flex-wrap: nowrap; overflow-wrap: anywhere; }
+.location-name .ws-icon { flex: none; }
+.location-name strong { font-size: 17px; }
+.location-kicker { color: var(--ws-muted); font-size: 12px; font-weight: 650; }
+.location-status, .location-panel { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--ws-border); }
+.location-status { color: var(--ws-accent); font-size: 13px; font-weight: 620; }
+.location-panel { display: grid; justify-items: start; gap: 12px; }
+.location-panel h3 { font-weight: 650; margin-bottom: 6px; }
+.location-options { width: 100%; max-width: 720px; display: grid; gap: 8px; }
+.location-results { max-height: 270px; overflow: auto; border: 1px solid var(--ws-border); border-radius: 10px; margin-block: 7px; }
+.location-results li + li { border-top: 1px solid var(--ws-border); }
+.location-results button { width: 100%; padding: 9px 12px; text-align: left; overflow-wrap: anywhere; }
+.location-results button:hover, .location-actions [aria-pressed=true] { background: var(--ws-tint); }
+.location-results button:focus-visible { outline-offset: -3px; }
+.location-results span { display: block; color: var(--ws-muted); font-size: 12px; }
+.location-panel :is(button, input) { max-width: 100%; }

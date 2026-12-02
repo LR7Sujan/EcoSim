@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ecosim-api
+    runtime: python
+    plan: starter
+    numInstances: 1
+    buildCommand: python -m pip install -r backend/requirements.txt
+    startCommand: python -m uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /api/health
+    disk:
+      name: ecosim-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.14"
+      - key: ECOSIM_SCENARIO_DB_PATH
+        value: /var/data/scenarios.sqlite3
+      - key: ECOSIM_ENVIRONMENT_DB_PATH
+        value: /var/data/environment.sqlite3
+      - key: ECOSIM_GEOGRAPHY_DB_PATH
+        value: /var/data/geography.sqlite3
+      - key: ECOSIM_IMPORT_PATH
+        value: /var/data/imports.json
+      - key: ECOSIM_CORS_ORIGINS
+        sync: false

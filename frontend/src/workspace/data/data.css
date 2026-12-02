@@ -1,0 +1,62 @@
+.data-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.data-toolbar select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--ws-border);
+  border-radius: 8px;
+  background: var(--ws-bg);
+}
+.data-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.data-import-note { grid-column: 1 / -1; }
+.data-details { display: grid; gap: 16px; min-width: 0; }
+.data-toolbar ~ .ws-error { margin-bottom: 16px; }
+
+.data-table-wrap { overflow-x: auto; margin-top: 15px; }
+.data-table { width: 100%; min-width: 630px; border-collapse: collapse; font-size: 13px; text-align: left; }
+.data-table thead { background: var(--ws-tint); }
+.data-table th, .data-table td { padding: 11px 10px; vertical-align: top; border-bottom: 1px solid var(--ws-border); }
+.data-table th { font-weight: 650; }
+.data-number, .data-period { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-quality {
+  display: inline-block;
+  min-width: max-content;
+  padding: 3px 8px;
+  border-radius: 8px;
+  color: var(--ws-text);
+  background: var(--ws-tint);
+  font-size: 11px;
+  font-weight: 650;
+}
+.data-quality-verified { color: var(--ws-accent); }
+.data-quality-derived { border: 1px solid var(--ws-border); }
+.data-quality-demonstration, .data-quality-unverified { background: var(--ws-danger-bg); color: var(--ws-danger-text); }
+.data-source { color: var(--ws-accent); text-decoration: underline; text-underline-offset: 3px; }
+.data-source svg { display: inline; vertical-align: text-top; }
+.data-scope { font-weight: 620; margin-block: 3px; }
+
+.data-chart { padding-top: 15px; }
+.data-chart h3 { font-weight: 670; }
+.data-plot { height: 255px; min-width: 0; margin-top: 12px; }
+@media (max-width: 680px) {
+  .data-toolbar { grid-template-columns: minmax(0, 1fr); }
+}
+
+.geography-directory { margin-bottom: 16px; }
+.geography-directory form { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-block: 12px; }
+.geography-directory form .ws-field { flex: 1 1 220px; max-width: 420px; }
+.geography-directory li { padding-block: 5px; border-bottom: 1px solid var(--ws-border); overflow-wrap: anywhere; }
+.geography-pagination { display: flex; gap: 8px; margin-top: 10px; }
+.environment-observations { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ws-border); }
+.environment-observations h3 { font-weight: 650; }
+.environment-observations strong { text-transform: capitalize; }
+.environment-location, .environment-observations a { color: var(--ws-accent); text-decoration: underline; text-underline-offset: 3px; }
+.environment-location[aria-pressed="true"] { font-weight: 700; }
+.geography-pagination { flex-wrap: wrap; }

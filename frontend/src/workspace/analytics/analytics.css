@@ -1,0 +1,33 @@
+.nation-block { display: grid; gap: 16px; min-width: 0; }
+.nation-section-heading, .nation-row-title { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 8px 16px; }
+.nation-section-heading a { display: inline-flex; align-items: center; gap: 5px; color: var(--ws-accent); }
+.nation-block :is(h2, h3), .nation-map h3 { font-weight: 680; letter-spacing: -.025em; }
+.nation-block h2 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.nation-grid, .nation-two, .nation-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.nation-grid > div > article { height: 100%; }
+.nation-two > *, .nation-grid > * { min-width: 0; }
+.nation-chart { height: 215px; margin: 14px 0 8px; min-width: 0; }
+.nation-chart .recharts-default-tooltip { color: #183330; }
+.nation-context { display: grid; gap: 9px; overflow-wrap: anywhere; }
+.nation-context dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.nation-context dl > div { padding: 10px 0; border-top: 1px solid var(--ws-border); }
+.nation-context dt { font-weight: 650; }
+.nation-map > summary, .nation-block summary { cursor: pointer; font-weight: 600; }
+.nation-map[open] > summary { margin-bottom: 14px; }
+.nation-map .nation-map-preview { grid-template-columns: minmax(0, 1fr); }
+.nation-map .nation-map-preview .india-map-canvas { height: 300px; min-height: 260px; }
+.nation-rows { display: grid; }
+.nation-rows > li { padding: 12px 0; border-top: 1px solid var(--ws-border); overflow-wrap: anywhere; display: grid; gap: 5px; }
+.nation-sources, .nation-versions { display: grid; gap: 10px; padding: 10px 0 10px 12px; }
+.nation-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+.nation-block a:not([data-button-variant]), .nation-map a:not([data-button-variant]) { text-decoration: underline; text-underline-offset: 2px; }
+.nation-block .analytics-metric > a { display: inline-block; margin: 6px 0 0; font-size: .875rem; }
+@media (max-width: 660px) {
+  .nation-grid, .nation-two, .nation-controls { grid-template-columns: minmax(0, 1fr); }
+  .nation-map .nation-map-preview .india-map-canvas { height: 265px; }
+}
+.nation-forest-meter { display: block; width: 100%; height: 10px; margin: 5px 0; accent-color: var(--ws-accent); }
+.nation-block > header > h1 { font-size: var(--ws-page-title); font-weight: 710; letter-spacing: -.05em; }
+.nation-two .ws-field { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.nation-two select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.nation-chart { contain: inline-size; overflow: hidden; }

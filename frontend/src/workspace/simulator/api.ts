@@ -1,4 +1,4 @@
-import { apiBaseUrl } from '@/lib/api'
+import { apiBaseUrl, fetchWithRecovery } from '@/lib/api'
 import type { Indicator, Observation, Region } from '../data/api'
 import type { EnvironmentalInsights } from '../insights/types'
 
@@ -40,7 +40,9 @@ export type Simulation = {
 }
 
 export async function simulationRequest<T>(path: string, signal: AbortSignal, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${apiBaseUrl}/api/simulations${path}`, { ...init, signal, cache: 'no-store' })
+  const method = (init?.method ?? 'GET').toUpperCase()
+  const fetcher = method === 'GET' || method === 'HEAD' ? fetchWithRecovery : fetch
+  const response = await fetcher(`${apiBaseUrl}/api/simulations${path}`, { ...init, signal, cache: 'no-store' })
   if (!response.ok) {
     const data = await response.json().catch(() => null)
     const detail = data?.error?.issues?.[0]?.message ?? data?.error?.message

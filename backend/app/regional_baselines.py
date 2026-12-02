@@ -99,13 +99,21 @@ class RegionalBaselines:
                 or (kind == "district" and obs.quality == "district_level_observation")
                 or (kind == "country" and obs.quality == "direct_observation" and cover == "national footprint")
                 or (kind in {"town", "urban_body"} and obs.quality == "direct_observation" and cover == "city footprint")
+                or (
+                    obs.quality == "derived_regional_estimate"
+                    and (
+                        (kind == "country" and "national" in cover)
+                        or (kind in {"state", "union_territory"} and "state" in cover)
+                        or (kind == "district" and "district" in cover)
+                    )
+                )
             )
-            if not area and obs.quality not in {"direct_observation", "gridded_climate_estimate"}:
+            if not area and obs.quality not in {"direct_observation", "gridded_climate_estimate", "derived_regional_estimate"}:
                 continue
             record = BaselineRecord(region=location, indicator=indicator, value=Decimal(str(obs.value)), unit=obs.unit,
                 observation_period=obs.period, source=obs.series, source_url=str(obs.source_url),
                 scope=obs.spatial_resolution, notes=obs.methodology,
-                data_quality="derived" if obs.quality == "gridded_climate_estimate" else "verified")
+                data_quality="derived" if obs.quality in {"gridded_climate_estimate", "derived_regional_estimate"} else "verified")
             if not valid(record):
                 continue
             provenance_class = ComparableProvenance if include_statistic else ObservationProvenance

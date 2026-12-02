@@ -13,7 +13,7 @@ import { useStudyLocation } from '../location/LocationContext'
 import './simulator.css'
 
 function timeout(controller: AbortController) {
-  return AbortSignal.any([controller.signal, AbortSignal.timeout(10000)])
+  return AbortSignal.any([controller.signal, AbortSignal.timeout(30000)])
 }
 
 export function Simulator() {
@@ -83,6 +83,7 @@ function SimulatorForm({ settings, setSettings }: {
 
   useEffect(() => {
     if (!region) return
+    setChoiceError(false)
     const controller = new AbortController()
     getBaselineChoices(region, requestedPeriod, timeout(controller)).then(data => {
       if (!controller.signal.aborted) setChoices(data)

@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 
+from .config import IS_SERVERLESS
 from .datasets import Baseline, DatasetError, DatasetStore, MAX_BYTES, Region, export_csv
 
 
@@ -38,6 +39,8 @@ def data_router(store: DatasetStore, admin_token: str | None = None) -> APIRoute
         "requestBody": {"required": True, "content": {"text/csv": {"schema": {"type": "string"}}}}
     })
     async def submit(request: Request) -> dict[str, int]:
+        if IS_SERVERLESS and not admin_token:
+            raise HTTPException(503, "Dataset imports are disabled in serverless mode unless ECOSIM_ADMIN_TOKEN is configured.")
         if admin_token:
             auth_header = request.headers.get("authorization", "")
             bearer = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else ""

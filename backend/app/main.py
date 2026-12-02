@@ -27,12 +27,13 @@ class HealthResponse(BaseModel):
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings if settings is not None else Settings()
     app = FastAPI(title="EcoSim API", version="0.1.0")
+    allow_headers = ["Content-Type", "X-Admin-Token"] if settings.admin_token else ["Content-Type"]
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_origin_regex=settings.cors_origin_regex,
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
-        allow_headers=["Content-Type", "Authorization", "X-Admin-Token"],
+        allow_headers=allow_headers,
     )
 
     @app.get("/api/health")

@@ -74,3 +74,14 @@ Phase 22 reads the geography and nationwide observation stores through `/api/ana
 ## Nationwide release and performance
 
 Phase 23 audits the integrated geography, observation, simulation, reporting and web workflows. The geography database resolves aliases through its prefix index and fetches a page’s ancestors in one indexed traversal. Pinned search versions can be cached. The analytics service reuses immutable catalog rows by active version and reads observation counts and values live. The frontend loads dashboard chart bundles only when required and loads local map boundaries by layer. Geographic sources have different vintages and footprints. Preserve the official codes, provenance, unavailable indicators and saved baseline snapshots when updating data. See the [nationwide release reference](docs/NATIONWIDE_RELEASE.md).
+
+
+## Design & UI/UX Standards
+
+EcoSim follows a restrained, scientific-analytics product aesthetic (inspired by tools like Linear, Stripe Dashboard, Vercel Dashboard, ArcGIS, and Climate Data Store) while preserving its own emerald and forest-green identity across light and dark themes:
+
+- **Visual restraint**: Avoid generic AI aesthetics—no excessive rounded/nested cards, glowing borders, unnecessary glassmorphism, decorative floating elements, excessive pill badges, or purple/blue gradients.
+- **Typography & data**: Use Inter with consistent heading hierarchy, readable contrast, tabular numbers (`tabular-nums`) for all environmental statistics, clear units, and observation periods.
+- **Motion**: Use purposeful, fast transitions (page/chart transitions, sidebar expansion, loading skeletons, numerical updates) and always respect `prefers-reduced-motion`.
+- **Copy & honesty**: Use concise, descriptive interface text without marketing buzzwords; never fabricate environmental values or fake loading/API states, and handle genuinely missing data transparently.
+- **Functional quality**: Every visible control must work across desktop, tablet, and mobile with full keyboard accessibility.
